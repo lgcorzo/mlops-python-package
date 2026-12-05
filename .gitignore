@@ -39,3 +39,7 @@ __pycache__/
 graphify-out/
 
 
+
+# Local logs and generated outputs
+app.log
+outputs/
