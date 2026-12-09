@@ -5,4 +5,4 @@
 - **Original Authorship:** Original authorship belongs to the upstream authors (Médéric Hurier / `fmind`).
 - **What Differs:** Adapted as `regression_model_template` for Dark Gravity autonomous remediation validation (`gVisor` sandboxed pytest, pinned dependencies, and OpenWiki/CI gates).
 - **Sync Policy:** Maintained independently with automated dependency/security scanning; no upstream PRs are implied.
-- **Maintainer:** Luis Galo Corzo (`@lgcorzo`).
+- **Maintainer:** `@lgcorzo`.
