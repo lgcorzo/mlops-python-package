@@ -43,3 +43,5 @@ graphify-out/
 # Local logs and generated outputs
 app.log
 outputs/
+.code-review-graph/
+*.log
