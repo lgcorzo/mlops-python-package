@@ -33,6 +33,9 @@
             <li>
                     <a class="function" href="#sha256_canonical_json">sha256_canonical_json</a>
             </li>
+            <li>
+                    <a class="function" href="#verify_canonical_checksum">verify_canonical_checksum</a>
+            </li>
     </ul>
 
 
@@ -59,14 +62,28 @@
                         <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="sd">&quot;&quot;&quot;Deterministic canonical JSON SHA-256 checksum utilities.&quot;&quot;&quot;</span>
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
 </span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 </span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="k">def</span><span class="w"> </span><span class="nf">sha256_canonical_json</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a deterministic lowercase hex SHA-256 digest for a JSON-serializable dict.&quot;&quot;&quot;</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>    <span class="n">canonical</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">canonical</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="k">def</span><span class="w"> </span><span class="nf">sha256_canonical_json</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a deterministic lowercase hex SHA-256 digest for a JSON-serializable dict.&quot;&quot;&quot;</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>    <span class="n">canonical</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">canonical</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="k">def</span><span class="w"> </span><span class="nf">verify_canonical_checksum</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">expected_hex</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verify a payload&#39;s canonical JSON SHA-256 digest in constant time.</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="sd">    Args:</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="sd">        payload: JSON-serializable dictionary to hash and verify.</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="sd">        expected_hex: Expected hexadecimal SHA-256 digest (case-insensitive).</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">    Returns:</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="sd">        True if the computed digest matches ``expected_hex``, False otherwise.</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>    <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">sha256_canonical_json</span><span class="p">(</span><span class="n">payload</span><span class="p">),</span> <span class="n">expected_hex</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
 </span></pre></div>
 
 
@@ -82,14 +99,57 @@
 
     </div>
     <a class="headerlink" href="#sha256_canonical_json"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="sha256_canonical_json-9"><a href="#sha256_canonical_json-9"><span class="linenos"> 9</span></a><span class="k">def</span><span class="w"> </span><span class="nf">sha256_canonical_json</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="sha256_canonical_json-10"><a href="#sha256_canonical_json-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a deterministic lowercase hex SHA-256 digest for a JSON-serializable dict.&quot;&quot;&quot;</span>
-</span><span id="sha256_canonical_json-11"><a href="#sha256_canonical_json-11"><span class="linenos">11</span></a>    <span class="n">canonical</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="sha256_canonical_json-12"><a href="#sha256_canonical_json-12"><span class="linenos">12</span></a>    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">canonical</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="sha256_canonical_json-10"><a href="#sha256_canonical_json-10"><span class="linenos">10</span></a><span class="k">def</span><span class="w"> </span><span class="nf">sha256_canonical_json</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="sha256_canonical_json-11"><a href="#sha256_canonical_json-11"><span class="linenos">11</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a deterministic lowercase hex SHA-256 digest for a JSON-serializable dict.&quot;&quot;&quot;</span>
+</span><span id="sha256_canonical_json-12"><a href="#sha256_canonical_json-12"><span class="linenos">12</span></a>    <span class="n">canonical</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="sha256_canonical_json-13"><a href="#sha256_canonical_json-13"><span class="linenos">13</span></a>    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">canonical</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Return a deterministic lowercase hex SHA-256 digest for a JSON-serializable dict.</p>
+</div>
+
+
+                </section>
+                <section id="verify_canonical_checksum">
+                            <input id="verify_canonical_checksum-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">verify_canonical_checksum</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span><span class="p">]</span>, </span><span class="param"><span class="n">expected_hex</span><span class="p">:</span> <span class="nb">str</span></span><span class="return-annotation">) -> <span class="nb">bool</span>:</span></span>
+
+                <label class="view-source-button" for="verify_canonical_checksum-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#verify_canonical_checksum"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="verify_canonical_checksum-16"><a href="#verify_canonical_checksum-16"><span class="linenos">16</span></a><span class="k">def</span><span class="w"> </span><span class="nf">verify_canonical_checksum</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">expected_hex</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="verify_canonical_checksum-17"><a href="#verify_canonical_checksum-17"><span class="linenos">17</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verify a payload&#39;s canonical JSON SHA-256 digest in constant time.</span>
+</span><span id="verify_canonical_checksum-18"><a href="#verify_canonical_checksum-18"><span class="linenos">18</span></a>
+</span><span id="verify_canonical_checksum-19"><a href="#verify_canonical_checksum-19"><span class="linenos">19</span></a><span class="sd">    Args:</span>
+</span><span id="verify_canonical_checksum-20"><a href="#verify_canonical_checksum-20"><span class="linenos">20</span></a><span class="sd">        payload: JSON-serializable dictionary to hash and verify.</span>
+</span><span id="verify_canonical_checksum-21"><a href="#verify_canonical_checksum-21"><span class="linenos">21</span></a><span class="sd">        expected_hex: Expected hexadecimal SHA-256 digest (case-insensitive).</span>
+</span><span id="verify_canonical_checksum-22"><a href="#verify_canonical_checksum-22"><span class="linenos">22</span></a>
+</span><span id="verify_canonical_checksum-23"><a href="#verify_canonical_checksum-23"><span class="linenos">23</span></a><span class="sd">    Returns:</span>
+</span><span id="verify_canonical_checksum-24"><a href="#verify_canonical_checksum-24"><span class="linenos">24</span></a><span class="sd">        True if the computed digest matches ``expected_hex``, False otherwise.</span>
+</span><span id="verify_canonical_checksum-25"><a href="#verify_canonical_checksum-25"><span class="linenos">25</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="verify_canonical_checksum-26"><a href="#verify_canonical_checksum-26"><span class="linenos">26</span></a>    <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">sha256_canonical_json</span><span class="p">(</span><span class="n">payload</span><span class="p">),</span> <span class="n">expected_hex</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Verify a payload's canonical JSON SHA-256 digest in constant time.</p>
+
+<h6 id="arguments">Arguments:</h6>
+
+<ul>
+<li><strong>payload:</strong>  JSON-serializable dictionary to hash and verify.</li>
+<li><strong>expected_hex:</strong>  Expected hexadecimal SHA-256 digest (case-insensitive).</li>
+</ul>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>True if the computed digest matches <code>expected_hex</code>, False otherwise.</p>
+</blockquote>
 </div>
 
 
