@@ -33,6 +33,9 @@
             <li>
                     <a class="function" href="#compute_latency_stats">compute_latency_stats</a>
             </li>
+            <li>
+                    <a class="function" href="#compute_median">compute_median</a>
+            </li>
     </ul>
 
 
@@ -76,6 +79,29 @@
 </span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>        <span class="s2">&quot;mean&quot;</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span> <span class="o">/</span> <span class="n">count</span><span class="p">,</span>
 </span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>        <span class="s2">&quot;p95&quot;</span><span class="p">:</span> <span class="n">ordered</span><span class="p">[</span><span class="n">p95_index</span><span class="p">],</span>
 </span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>    <span class="p">}</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="k">def</span><span class="w"> </span><span class="nf">compute_median</span><span class="p">(</span><span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the median of a non-empty list of numeric samples.</span>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a><span class="sd">    Args:</span>
+</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a><span class="sd">        samples: List of latency sample values.</span>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>
+</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a><span class="sd">    Returns:</span>
+</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a><span class="sd">        Median value as a float.</span>
+</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>
+</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a><span class="sd">    Raises:</span>
+</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a><span class="sd">        ValueError: If ``samples`` is empty.</span>
+</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">samples</span><span class="p">:</span>
+</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;samples must not be empty&quot;</span><span class="p">)</span>
+</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>
+</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>    <span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">)</span>
+</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span>
+</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>    <span class="n">mid</span> <span class="o">=</span> <span class="n">count</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>    <span class="k">if</span> <span class="n">count</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>        <span class="k">return</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span>
+</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a>    <span class="k">return</span> <span class="p">(</span><span class="n">ordered</span><span class="p">[</span><span class="n">mid</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span><span class="p">])</span> <span class="o">/</span> <span class="mf">2.0</span>
 </span></pre></div>
 
 
@@ -110,6 +136,64 @@
 
 
             <div class="docstring"><p>Compute min, max, mean, and p95 latency statistics from sample values.</p>
+</div>
+
+
+                </section>
+                <section id="compute_median">
+                            <input id="compute_median-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">compute_median</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span></span><span class="return-annotation">) -> <span class="nb">float</span>:</span></span>
+
+                <label class="view-source-button" for="compute_median-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#compute_median"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="compute_median-24"><a href="#compute_median-24"><span class="linenos">24</span></a><span class="k">def</span><span class="w"> </span><span class="nf">compute_median</span><span class="p">(</span><span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span id="compute_median-25"><a href="#compute_median-25"><span class="linenos">25</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the median of a non-empty list of numeric samples.</span>
+</span><span id="compute_median-26"><a href="#compute_median-26"><span class="linenos">26</span></a>
+</span><span id="compute_median-27"><a href="#compute_median-27"><span class="linenos">27</span></a><span class="sd">    Args:</span>
+</span><span id="compute_median-28"><a href="#compute_median-28"><span class="linenos">28</span></a><span class="sd">        samples: List of latency sample values.</span>
+</span><span id="compute_median-29"><a href="#compute_median-29"><span class="linenos">29</span></a>
+</span><span id="compute_median-30"><a href="#compute_median-30"><span class="linenos">30</span></a><span class="sd">    Returns:</span>
+</span><span id="compute_median-31"><a href="#compute_median-31"><span class="linenos">31</span></a><span class="sd">        Median value as a float.</span>
+</span><span id="compute_median-32"><a href="#compute_median-32"><span class="linenos">32</span></a>
+</span><span id="compute_median-33"><a href="#compute_median-33"><span class="linenos">33</span></a><span class="sd">    Raises:</span>
+</span><span id="compute_median-34"><a href="#compute_median-34"><span class="linenos">34</span></a><span class="sd">        ValueError: If ``samples`` is empty.</span>
+</span><span id="compute_median-35"><a href="#compute_median-35"><span class="linenos">35</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="compute_median-36"><a href="#compute_median-36"><span class="linenos">36</span></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">samples</span><span class="p">:</span>
+</span><span id="compute_median-37"><a href="#compute_median-37"><span class="linenos">37</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;samples must not be empty&quot;</span><span class="p">)</span>
+</span><span id="compute_median-38"><a href="#compute_median-38"><span class="linenos">38</span></a>
+</span><span id="compute_median-39"><a href="#compute_median-39"><span class="linenos">39</span></a>    <span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">)</span>
+</span><span id="compute_median-40"><a href="#compute_median-40"><span class="linenos">40</span></a>    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span>
+</span><span id="compute_median-41"><a href="#compute_median-41"><span class="linenos">41</span></a>    <span class="n">mid</span> <span class="o">=</span> <span class="n">count</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span id="compute_median-42"><a href="#compute_median-42"><span class="linenos">42</span></a>    <span class="k">if</span> <span class="n">count</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="compute_median-43"><a href="#compute_median-43"><span class="linenos">43</span></a>        <span class="k">return</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span>
+</span><span id="compute_median-44"><a href="#compute_median-44"><span class="linenos">44</span></a>    <span class="k">return</span> <span class="p">(</span><span class="n">ordered</span><span class="p">[</span><span class="n">mid</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span><span class="p">])</span> <span class="o">/</span> <span class="mf">2.0</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Compute the median of a non-empty list of numeric samples.</p>
+
+<h6 id="arguments">Arguments:</h6>
+
+<ul>
+<li><strong>samples:</strong>  List of latency sample values.</li>
+</ul>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>Median value as a float.</p>
+</blockquote>
+
+<h6 id="raises">Raises:</h6>
+
+<ul>
+<li><strong>ValueError:</strong>  If <code>samples</code> is empty.</li>
+</ul>
 </div>
 
 
