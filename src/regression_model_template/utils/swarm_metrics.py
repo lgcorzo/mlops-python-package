@@ -18,3 +18,26 @@ def compute_latency_stats(samples: list[float]) -> dict[str, float]:
         "mean": sum(ordered) / count,
         "p95": ordered[p95_index],
     }
+
+
+def compute_median(samples: list[float]) -> float:
+    """Compute the median of a non-empty list of numeric samples.
+
+    Args:
+        samples: List of latency sample values.
+
+    Returns:
+        Median value as a float.
+
+    Raises:
+        ValueError: If ``samples`` is empty.
+    """
+    if not samples:
+        raise ValueError("samples must not be empty")
+
+    ordered = sorted(float(x) for x in samples)
+    count = len(ordered)
+    mid = count // 2
+    if count % 2 == 1:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2.0
