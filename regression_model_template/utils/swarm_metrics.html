@@ -36,6 +36,9 @@
             <li>
                     <a class="function" href="#compute_median">compute_median</a>
             </li>
+            <li>
+                    <a class="function" href="#compute_iqr">compute_iqr</a>
+            </li>
     </ul>
 
 
@@ -102,6 +105,30 @@
 </span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>    <span class="k">if</span> <span class="n">count</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
 </span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>        <span class="k">return</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span>
 </span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a>    <span class="k">return</span> <span class="p">(</span><span class="n">ordered</span><span class="p">[</span><span class="n">mid</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span><span class="p">])</span> <span class="o">/</span> <span class="mf">2.0</span>
+</span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a>
+</span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a>
+</span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a><span class="k">def</span><span class="w"> </span><span class="nf">compute_iqr</span><span class="p">(</span><span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the interquartile range (Q3 - Q1) of numeric samples.</span>
+</span><span id="L-48"><a href="#L-48"><span class="linenos">48</span></a>
+</span><span id="L-49"><a href="#L-49"><span class="linenos">49</span></a><span class="sd">    Args:</span>
+</span><span id="L-50"><a href="#L-50"><span class="linenos">50</span></a><span class="sd">        samples: List of latency sample values containing at least two elements.</span>
+</span><span id="L-51"><a href="#L-51"><span class="linenos">51</span></a>
+</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a><span class="sd">    Returns:</span>
+</span><span id="L-53"><a href="#L-53"><span class="linenos">53</span></a><span class="sd">        Interquartile range as a float.</span>
+</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a>
+</span><span id="L-55"><a href="#L-55"><span class="linenos">55</span></a><span class="sd">    Raises:</span>
+</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a><span class="sd">        ValueError: If ``samples`` has fewer than two elements.</span>
+</span><span id="L-57"><a href="#L-57"><span class="linenos">57</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-58"><a href="#L-58"><span class="linenos">58</span></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+</span><span id="L-59"><a href="#L-59"><span class="linenos">59</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;samples must contain at least two elements&quot;</span><span class="p">)</span>
+</span><span id="L-60"><a href="#L-60"><span class="linenos">60</span></a>
+</span><span id="L-61"><a href="#L-61"><span class="linenos">61</span></a>    <span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">)</span>
+</span><span id="L-62"><a href="#L-62"><span class="linenos">62</span></a>    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span>
+</span><span id="L-63"><a href="#L-63"><span class="linenos">63</span></a>    <span class="n">mid</span> <span class="o">=</span> <span class="n">count</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span id="L-64"><a href="#L-64"><span class="linenos">64</span></a>    <span class="n">lower</span> <span class="o">=</span> <span class="n">ordered</span><span class="p">[:</span><span class="n">mid</span><span class="p">]</span>
+</span><span id="L-65"><a href="#L-65"><span class="linenos">65</span></a>    <span class="n">upper</span> <span class="o">=</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]</span> <span class="k">if</span> <span class="n">count</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span><span class="p">:]</span>
+</span><span id="L-66"><a href="#L-66"><span class="linenos">66</span></a>
+</span><span id="L-67"><a href="#L-67"><span class="linenos">67</span></a>    <span class="k">return</span> <span class="n">compute_median</span><span class="p">(</span><span class="n">upper</span><span class="p">)</span> <span class="o">-</span> <span class="n">compute_median</span><span class="p">(</span><span class="n">lower</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -193,6 +220,65 @@
 
 <ul>
 <li><strong>ValueError:</strong>  If <code>samples</code> is empty.</li>
+</ul>
+</div>
+
+
+                </section>
+                <section id="compute_iqr">
+                            <input id="compute_iqr-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">compute_iqr</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span></span><span class="return-annotation">) -> <span class="nb">float</span>:</span></span>
+
+                <label class="view-source-button" for="compute_iqr-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#compute_iqr"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="compute_iqr-47"><a href="#compute_iqr-47"><span class="linenos">47</span></a><span class="k">def</span><span class="w"> </span><span class="nf">compute_iqr</span><span class="p">(</span><span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span id="compute_iqr-48"><a href="#compute_iqr-48"><span class="linenos">48</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the interquartile range (Q3 - Q1) of numeric samples.</span>
+</span><span id="compute_iqr-49"><a href="#compute_iqr-49"><span class="linenos">49</span></a>
+</span><span id="compute_iqr-50"><a href="#compute_iqr-50"><span class="linenos">50</span></a><span class="sd">    Args:</span>
+</span><span id="compute_iqr-51"><a href="#compute_iqr-51"><span class="linenos">51</span></a><span class="sd">        samples: List of latency sample values containing at least two elements.</span>
+</span><span id="compute_iqr-52"><a href="#compute_iqr-52"><span class="linenos">52</span></a>
+</span><span id="compute_iqr-53"><a href="#compute_iqr-53"><span class="linenos">53</span></a><span class="sd">    Returns:</span>
+</span><span id="compute_iqr-54"><a href="#compute_iqr-54"><span class="linenos">54</span></a><span class="sd">        Interquartile range as a float.</span>
+</span><span id="compute_iqr-55"><a href="#compute_iqr-55"><span class="linenos">55</span></a>
+</span><span id="compute_iqr-56"><a href="#compute_iqr-56"><span class="linenos">56</span></a><span class="sd">    Raises:</span>
+</span><span id="compute_iqr-57"><a href="#compute_iqr-57"><span class="linenos">57</span></a><span class="sd">        ValueError: If ``samples`` has fewer than two elements.</span>
+</span><span id="compute_iqr-58"><a href="#compute_iqr-58"><span class="linenos">58</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="compute_iqr-59"><a href="#compute_iqr-59"><span class="linenos">59</span></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+</span><span id="compute_iqr-60"><a href="#compute_iqr-60"><span class="linenos">60</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;samples must contain at least two elements&quot;</span><span class="p">)</span>
+</span><span id="compute_iqr-61"><a href="#compute_iqr-61"><span class="linenos">61</span></a>
+</span><span id="compute_iqr-62"><a href="#compute_iqr-62"><span class="linenos">62</span></a>    <span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">)</span>
+</span><span id="compute_iqr-63"><a href="#compute_iqr-63"><span class="linenos">63</span></a>    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span>
+</span><span id="compute_iqr-64"><a href="#compute_iqr-64"><span class="linenos">64</span></a>    <span class="n">mid</span> <span class="o">=</span> <span class="n">count</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span id="compute_iqr-65"><a href="#compute_iqr-65"><span class="linenos">65</span></a>    <span class="n">lower</span> <span class="o">=</span> <span class="n">ordered</span><span class="p">[:</span><span class="n">mid</span><span class="p">]</span>
+</span><span id="compute_iqr-66"><a href="#compute_iqr-66"><span class="linenos">66</span></a>    <span class="n">upper</span> <span class="o">=</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]</span> <span class="k">if</span> <span class="n">count</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">ordered</span><span class="p">[</span><span class="n">mid</span><span class="p">:]</span>
+</span><span id="compute_iqr-67"><a href="#compute_iqr-67"><span class="linenos">67</span></a>
+</span><span id="compute_iqr-68"><a href="#compute_iqr-68"><span class="linenos">68</span></a>    <span class="k">return</span> <span class="n">compute_median</span><span class="p">(</span><span class="n">upper</span><span class="p">)</span> <span class="o">-</span> <span class="n">compute_median</span><span class="p">(</span><span class="n">lower</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Compute the interquartile range (Q3 - Q1) of numeric samples.</p>
+
+<h6 id="arguments">Arguments:</h6>
+
+<ul>
+<li><strong>samples:</strong>  List of latency sample values containing at least two elements.</li>
+</ul>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>Interquartile range as a float.</p>
+</blockquote>
+
+<h6 id="raises">Raises:</h6>
+
+<ul>
+<li><strong>ValueError:</strong>  If <code>samples</code> has fewer than two elements.</li>
 </ul>
 </div>
 
