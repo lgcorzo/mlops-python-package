@@ -41,3 +41,27 @@ def compute_median(samples: list[float]) -> float:
     if count % 2 == 1:
         return ordered[mid]
     return (ordered[mid - 1] + ordered[mid]) / 2.0
+
+
+def compute_iqr(samples: list[float]) -> float:
+    """Compute the interquartile range (Q3 - Q1) of numeric samples.
+
+    Args:
+        samples: List of latency sample values containing at least two elements.
+
+    Returns:
+        Interquartile range as a float.
+
+    Raises:
+        ValueError: If ``samples`` has fewer than two elements.
+    """
+    if len(samples) < 2:
+        raise ValueError("samples must contain at least two elements")
+
+    ordered = sorted(float(x) for x in samples)
+    count = len(ordered)
+    mid = count // 2
+    lower = ordered[:mid]
+    upper = ordered[mid + 1 :] if count % 2 == 1 else ordered[mid:]
+
+    return compute_median(upper) - compute_median(lower)
