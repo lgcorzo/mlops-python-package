@@ -12,7 +12,7 @@ This package provides a domain-neutral Python MLOps template (`src/regression_mo
 
 ## 2. Original Work vs. Derived Upstream Code
 
-- **Upstream Origin:** Derived from **Médéric HURIER (`Fmind`)**'s MIT-licensed [`fmind/mlops-python-package`](https://github.com/fmind/mlops-python-package). The original copyright notice is preserved in [`LICENSE.txt`](LICENSE.txt); see [`FORK_NOTICE.md`](FORK_NOTICE.md) and [`docs/upstream-guide.md`](docs/upstream-guide.md).
+- **Upstream Origin:** Derived from **Médéric HURIER (`Fmind`)**'s MIT-licensed [`fmind/mlops-python-package`](https://github.com/fmind/mlops-python-package). The original copyright notice is preserved in [`LICENSE.txt`](LICENSE.txt); see [`FORK_NOTICE.md`](FORK_NOTICE.md).
 - **Local Modifications (`lgcorzo`):** Renamed package from the upstream `bikes` demo to `regression_model_template`, added PEP 621 metadata in [`pyproject.toml`](pyproject.toml), added Kafka serving controller (`controller/kafka_app.py`), added security/DoS/log-leakage tests under [`tests/controller/`](tests/controller/), and integrated DVC/MLflow workflows.
 
 ## 3. Implementation, Testing & Maturity Status
@@ -56,11 +56,11 @@ poetry run regression_model_template --help
 ## 6. Known Limitations & Security Advisories (`2026-12-29`)
 
 - **Open upstream-unpatched Dependabot alerts:** As of `2026-12-29`, 10 Dependabot alerts are open, including `2` critical and `2` high alerts for **`orjson`** (`poetry.lock` and `requirements.txt`, `patched: None` upstream). Do **not** suppress these advisories until an upstream patched release exists.
-- **Documentation drift from older upstream guide:** [`docs/upstream-guide.md`](docs/upstream-guide.md) preserves historical tutorial notes (including older "0 high-severity alerts" wording from an earlier snapshot); this `README.md` reflects the live `2026-12-29` status.
+- **No third-party certification:** No external compliance certification is claimed.
 - **External services:** Running Kafka/MLflow/S3 workflows end to end requires external services; unit tests run without live cluster access.
 
 ## 7. Governance & Links
 
 - **License:** MIT ([`LICENSE.txt`](LICENSE.txt)) — original authorship credited to Médéric HURIER (`Fmind`).
-- **Fork Notice:** [`FORK_NOTICE.md`](FORK_NOTICE.md) · **Upstream Guide:** [`docs/upstream-guide.md`](docs/upstream-guide.md)
+- **Fork Notice:** [`FORK_NOTICE.md`](FORK_NOTICE.md) · **Upstream Reference:** [`fmind/mlops-python-package`](https://github.com/fmind/mlops-python-package)
 - **Contributing:** [`CONTRIBUTING.md`](CONTRIBUTING.md) · **Security:** [`SECURITY.md`](SECURITY.md) · **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
