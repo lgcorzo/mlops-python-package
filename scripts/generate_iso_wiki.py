@@ -12,7 +12,7 @@ import shutil
 import glob
 import re
 
-# Ensure Scripts/ is in sys.path
+# Ensure scripts/ is in sys.path
 sys.path.insert(0, os.path.dirname(__file__))
 
 from wiki_generator.root_pages import (

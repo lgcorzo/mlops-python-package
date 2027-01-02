@@ -3,7 +3,7 @@ iso_doc_type: "Specification"
 iso_viewpoint: "ComponentView"
 type: "module"
 title: "Module: generate_iso_wiki"
-source_path: "Scripts/generate_iso_wiki.py"
+source_path: "scripts/generate_iso_wiki.py"
 description: "generate_iso_wiki.py"
 tags: ["module", "generate_iso_wiki"]
 timestamp: "2026-10-20T15:15:31Z"
@@ -13,7 +13,7 @@ last_verified_commit: "275b872"
 ---
 # Module Specification: generate_iso_wiki
 
-* **Source Reference:** [Scripts/generate_iso_wiki.py](../../../Scripts/generate_iso_wiki.py)
+* **Source Reference:** [scripts/generate_iso_wiki.py](../../../scripts/generate_iso_wiki.py)
 
 # Module Overview
 
