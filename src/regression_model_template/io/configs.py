@@ -49,7 +49,10 @@ def merge_configs(configs: T.Sequence[Config]) -> Config:
     Returns:
         Config: representation of the merged config objects.
     """
-    return oc.OmegaConf.merge(*configs)
+    merged = oc.OmegaConf.merge(*configs)
+    if not isinstance(merged, oc.ListConfig | oc.DictConfig):
+        raise TypeError(f"Expected ListConfig or DictConfig, got {type(merged).__name__}")
+    return merged
 
 
 # %% CONVERTERS
