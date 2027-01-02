@@ -20,7 +20,7 @@ jobs:
     env:
       MLFLOW_ALLOW_FILE_STORE: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - run: poetry install --with checks
       - run: poetry run invoke checks
