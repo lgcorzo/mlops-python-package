@@ -3,7 +3,7 @@ iso_doc_type: "Specification"
 iso_viewpoint: "ComponentView"
 type: "module"
 title: "Module: config"
-source_path: "Scripts/wiki_generator/config.py"
+source_path: "scripts/wiki_generator/config.py"
 description: "No description available."
 tags: ["module", "config"]
 timestamp: "2026-10-20T15:15:31Z"
@@ -13,7 +13,7 @@ last_verified_commit: "275b872"
 ---
 # Module Specification: config
 
-* **Source Reference:** [Scripts/wiki_generator/config.py](../../../../Scripts/wiki_generator/config.py)
+* **Source Reference:** [scripts/wiki_generator/config.py](../../../../scripts/wiki_generator/config.py)
 
 # Module Overview
 
@@ -120,14 +120,14 @@ No description available.
 
 ## Used By
 
-* [architecture_pages.py](../../Scripts/wiki_generator/architecture_pages.md)
+* [architecture_pages.py](../../scripts/wiki_generator/architecture_pages.md)
 
-* [module_pages.py](../../Scripts/wiki_generator/module_pages.md)
+* [module_pages.py](../../scripts/wiki_generator/module_pages.md)
 
-* [operations_pages.py](../../Scripts/wiki_generator/operations_pages.md)
+* [operations_pages.py](../../scripts/wiki_generator/operations_pages.md)
 
-* [quality_pages.py](../../Scripts/wiki_generator/quality_pages.md)
+* [quality_pages.py](../../scripts/wiki_generator/quality_pages.md)
 
-* [root_pages.py](../../Scripts/wiki_generator/root_pages.md)
+* [root_pages.py](../../scripts/wiki_generator/root_pages.md)
 
-* [security_pages.py](../../Scripts/wiki_generator/security_pages.md)
+* [security_pages.py](../../scripts/wiki_generator/security_pages.md)

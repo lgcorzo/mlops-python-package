@@ -3,7 +3,7 @@ iso_doc_type: "Specification"
 iso_viewpoint: "ComponentView"
 type: "module"
 title: "Module: operations_pages"
-source_path: "Scripts/wiki_generator/operations_pages.py"
+source_path: "scripts/wiki_generator/operations_pages.py"
 description: "No description available."
 tags: ["module", "operations_pages"]
 timestamp: "2026-10-20T15:15:31Z"
@@ -13,7 +13,7 @@ last_verified_commit: "275b872"
 ---
 # Module Specification: operations_pages
 
-* **Source Reference:** [Scripts/wiki_generator/operations_pages.py](../../../../Scripts/wiki_generator/operations_pages.py)
+* **Source Reference:** [scripts/wiki_generator/operations_pages.py](../../../../scripts/wiki_generator/operations_pages.py)
 
 # Module Overview
 

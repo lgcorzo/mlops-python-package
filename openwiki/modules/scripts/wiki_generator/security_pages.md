@@ -3,7 +3,7 @@ iso_doc_type: "Specification"
 iso_viewpoint: "ComponentView"
 type: "module"
 title: "Module: security_pages"
-source_path: "Scripts/wiki_generator/security_pages.py"
+source_path: "scripts/wiki_generator/security_pages.py"
 description: "No description available."
 tags: ["module", "security_pages"]
 timestamp: "2026-10-20T15:15:31Z"
@@ -13,7 +13,7 @@ last_verified_commit: "275b872"
 ---
 # Module Specification: security_pages
 
-* **Source Reference:** [Scripts/wiki_generator/security_pages.py](../../../../Scripts/wiki_generator/security_pages.py)
+* **Source Reference:** [scripts/wiki_generator/security_pages.py](../../../../scripts/wiki_generator/security_pages.py)
 
 # Module Overview
 
