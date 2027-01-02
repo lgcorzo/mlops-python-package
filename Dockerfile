@@ -1,5 +1,5 @@
 # BUILDER STAGE
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 
 WORKDIR /build
 
@@ -20,7 +20,7 @@ COPY src/ ./src/
 RUN poetry build --format=wheel
 
 # RUNNER STAGE
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
