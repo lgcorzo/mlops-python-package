@@ -13,6 +13,8 @@ last_verified_commit: "073b5fd"
 
 # MLOps Python Package — Enterprise Regression Lifecycle
 
+> **Documentation surfaces:** `wiki/` is the canonical documentation source (mirrored one-way to GitHub Wiki); `openwiki/` is on-demand AST module reference; `docs/audit/` holds immutable audit records.
+
 > **Standards Compliance**: [ISO/IEC/IEEE 42010:2022](https://www.iso.org/standard/74428.html) (Architecture Descriptions) & [ISO/IEC/IEEE 15289:2019](https://www.iso.org/standard/72242.html) (Life Cycle Information Items).  
 > **Repository**: `mlops-python-package`  
 > **Core Domain**: Production-grade Machine Learning Operations (MLOps) architecture implementing an end-to-end regression model lifecycle from ingestion to streaming serving.
